@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知道 — Logo 预览</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #FAFAF8;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    gap: 48px;
+    padding: 48px;
+  }
+  h1 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #999;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .logo-row {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+  }
+  .logo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo-card span {
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 0.05em;
+  }
+  .light-bg {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .dark-bg {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 12px;
+  }
+  .logo-sm { width: 80px; height: 80px; }
+  .logo-md { width: 160px; height: 160px; }
+  .logo-lg { width: 280px; height: 280px; }
+</style>
+</head>
+<body>
+  <h1>知道 — Logo 概念</h1>
+
+  <div class="logo-row">
+    <div class="logo-card">
+      <div class="light-bg">
+        <img src="logo.svg" class="logo-sm" alt="logo small">
+      </div>
+      <span>80px</span>
+    </div>
+    <div class="logo-card">
+      <div class="light-bg">
+        <img src="logo.svg" class="logo-md" alt="logo medium">
+      </div>
+      <span>160px</span>
+    </div>
+    <div class="logo-card">
+      <div class="light-bg">
+        <img src="logo.svg" class="logo-lg" alt="logo large">
+      </div>
+      <span>280px</span>
+    </div>
+  </div>
+
+  <div class="logo-row">
+    <div class="logo-card">
+      <div class="dark-bg">
+        <img src="logo.svg" class="logo-md" alt="logo on dark">
+      </div>
+      <span>深色背景</span>
+    </div>
+  </div>
+</body>
+</html>

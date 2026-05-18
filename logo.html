@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知道 Logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;700&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&family=Liu+Jian+Mao+Cao&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    padding: 64px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 72px;
+    background: #F8F5EF;
+    font-family: "Noto Serif SC", serif;
+    color: #2A2420;
+  }
+  h1 {
+    font-size: 13px;
+    color: #B0A898;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-family: system-ui, sans-serif;
+  }
+  .section { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+
+  /* === Logo 核心 === */
+  .logo {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    line-height: 1;
+    user-select: none;
+    position: relative;
+  }
+  .logo .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  /* 大字：知、道 */
+  .logo .big {
+    font-size: 80px;
+    font-weight: 700;
+    color: #D4882E;
+    letter-spacing: 0.02em;
+  }
+  /* 小字：之、识 */
+  .logo .small {
+    font-size: 30px;
+    font-weight: 300;
+    color: #C8A878;
+    letter-spacing: 0.05em;
+  }
+  /* 间距控制 */
+  .logo .tl { padding-right: 6px; padding-bottom: 4px; align-items: flex-end; justify-content: flex-end; }
+  .logo .tr { padding-left: 6px; padding-bottom: 4px; align-items: flex-end; }
+  .logo .bl { padding-right: 6px; padding-top: 4px; align-items: flex-start; justify-content: flex-end; }
+  .logo .br { padding-left: 6px; padding-top: 4px; align-items: flex-start; }
+
+  /* === 高级感增强：金橙渐变 + 微妙光泽 === */
+  .premium .big {
+    background: linear-gradient(135deg, #E8A040 0%, #D4882E 40%, #C07828 70%, #E8A040 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 1px 2px rgba(212,136,46,0.15));
+  }
+  .premium .small {
+    color: #C8A878;
+    opacity: 0.55;
+  }
+
+  /* 精致版：更克制的渐变 */
+  .refined .big {
+    color: #D4882E;
+    text-shadow: 0 0.5px 0 rgba(232,160,64,0.3);
+  }
+  .refined .small {
+    color: #B8A080;
+    opacity: 0.45;
+  }
+
+  /* === 尺寸 === */
+  .logo.s200 .big { font-size: 100px; }
+  .logo.s200 .small { font-size: 38px; }
+  .logo.s160 .big { font-size: 80px; }
+  .logo.s160 .small { font-size: 30px; }
+  .logo.s120 .big { font-size: 56px; }
+  .logo.s120 .small { font-size: 22px; }
+  .logo.s80 .big { font-size: 38px; }
+  .logo.s80 .small { font-size: 16px; }
+  .logo.s60 .big { font-size: 28px; }
+  .logo.s60 .small { font-size: 12px; }
+  .logo.s40 .big { font-size: 20px; }
+  .logo.s40 .small { font-size: 9px; }
+
+  /* === 背景板 === */
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 48px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-family: system-ui, sans-serif;
+    font-weight: 400;
+  }
+
+  /* 浅色系列 */
+  .bg-ivory       { background: #FDFBF7; }
+  .bg-ivory .label { color: #C0B8A8; }
+  .bg-ivory::after { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04); }
+
+  .bg-linen       { background: #F5F0E8; }
+  .bg-linen .label { color: #B8B0A0; }
+  .bg-linen::after { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); }
+
+  .bg-parchment   { background: #EDE6D8; }
+  .bg-parchment .label { color: #A8A090; }
+  .bg-parchment::after { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+
+  .bg-stone       { background: #E2DAD0; }
+  .bg-stone .label { color: #9A9288; }
+
+  .bg-warm-white  { background: #FEFCF8; }
+  .bg-warm-white .label { color: #C8C0B0; }
+  .bg-warm-white::after { box-shadow: 0 2px 24px rgba(0,0,0,0.04), inset 0 0 0 1px rgba(0,0,0,0.03); }
+
+  /* 深色系列 */
+  .bg-obsidian    { background: #181614; }
+  .bg-obsidian .label { color: #6A6258; }
+  .bg-obsidian .big {
+    background: linear-gradient(135deg, #F0B060 0%, #E8A040 40%, #D89030 70%, #F0B060 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-obsidian .small { color: #A08868; opacity: 0.5; }
+
+  .bg-charcoal    { background: #2A2622; }
+  .bg-charcoal .label { color: #706860; }
+  .bg-charcoal .big {
+    background: linear-gradient(135deg, #F0B060 0%, #E8A040 40%, #D89030 70%, #F0B060 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-charcoal .small { color: #A08868; opacity: 0.5; }
+
+  .bg-ink         { background: #1C1A18; }
+  .bg-ink .label { color: #605850; }
+  .bg-ink .big {
+    background: linear-gradient(135deg, #F0B060 0%, #E8A040 40%, #D89030 70%, #F0B060 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-ink .small { color: #A08868; opacity: 0.5; }
+
+  .bg-deep-teal   { background: #1E2E2E; }
+  .bg-deep-teal .label { color: #5A7068; }
+  .bg-deep-teal .big {
+    background: linear-gradient(135deg, #F0B060 0%, #E8A040 40%, #D89030 70%, #F0B060 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-deep-teal .small { color: #A08868; opacity: 0.5; }
+
+  .bg-forest      { background: #222E24; }
+  .bg-forest .label { color: #5A6858; }
+  .bg-forest .big {
+    background: linear-gradient(135deg, #F0B060 0%, #E8A040 40%, #D89030 70%, #F0B060 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-forest .small { color: #A08868; opacity: 0.5; }
+
+  .bg-wine        { background: #2A1E1E; }
+  .bg-wine .label { color: #705858; }
+  .bg-wine .big {
+    background: linear-gradient(135deg, #F0B060 0%, #E8A040 40%, #D89030 70%, #F0B060 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-wine .small { color: #A08868; opacity: 0.5; }
+
+  /* === 布局 === */
+  .row {
+    display: flex;
+    gap: 28px;
+    align-items: stretch;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D0C8B8, transparent);
+    margin: 8px 0;
+  }
+
+  /* === 品牌组合 === */
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .brand-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #D4882E;
+    letter-spacing: 0.08em;
+    font-family: "Noto Serif SC", serif;
+  }
+  .brand-tagline {
+    font-size: 11px;
+    color: #A89878;
+    letter-spacing: 0.12em;
+    font-family: system-ui, sans-serif;
+    font-weight: 300;
+  }
+  .brand-divider {
+    width: 1px;
+    height: 36px;
+    background: #D8D0C0;
+  }
+
+  /* 应用场景 */
+  .context-row {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .context-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .context-preview {
+    width: 200px;
+    height: 120px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .context-preview .logo .big { font-size: 28px; }
+  .context-preview .logo .small { font-size: 13px; }
+  .context-label {
+    font-size: 11px;
+    color: #A89878;
+    font-family: system-ui, sans-serif;
+  }
+
+  /* 金色系卡片 */
+  .bg-gold-card {
+    background: linear-gradient(135deg, #F5EDE0, #EDE2D0);
+  }
+  .bg-dark-card {
+    background: #1A1816;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .bg-app-bar {
+    background: #FEFCF8;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 主展示：高级感方案 ========== -->
+<div class="section">
+  <h1>主方案 · 金色质感</h1>
+
+  <div class="row">
+    <!-- 方案A：渐变金色 -->
+    <div class="card bg-obsidian">
+      <div class="logo s160 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">渐变金 · 墨黑</span>
+    </div>
+
+    <!-- 方案B：克制精致 -->
+    <div class="card bg-warm-white">
+      <div class="logo s160 refined">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">精致版 · 暖白</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ========== 深色背景矩阵 ========== -->
+<div class="section">
+  <h1>深色背景</h1>
+
+  <div class="row">
+    <div class="card bg-obsidian">
+      <div class="logo s120 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">墨黑</span>
+    </div>
+    <div class="card bg-charcoal">
+      <div class="logo s120 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">炭灰</span>
+    </div>
+    <div class="card bg-ink">
+      <div class="logo s120 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">墨色</span>
+    </div>
+    <div class="card bg-deep-teal">
+      <div class="logo s120 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">深青</span>
+    </div>
+    <div class="card bg-forest">
+      <div class="logo s120 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">松绿</span>
+    </div>
+    <div class="card bg-wine">
+      <div class="logo s120 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">酒红</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ========== 浅色背景矩阵 ========== -->
+<div class="section">
+  <h1>浅色背景</h1>
+
+  <div class="row">
+    <div class="card bg-ivory">
+      <div class="logo s120 refined">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">象牙白</span>
+    </div>
+    <div class="card bg-linen">
+      <div class="logo s120 refined">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">亚麻</span>
+    </div>
+    <div class="card bg-parchment">
+      <div class="logo s120 refined">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">羊皮纸</span>
+    </div>
+    <div class="card bg-stone">
+      <div class="logo s120 refined">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">暖石</span>
+    </div>
+    <div class="card bg-warm-white">
+      <div class="logo s120 refined">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">暖白</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ========== 品牌组合 ========== -->
+<div class="section">
+  <h1>品牌组合</h1>
+
+  <div class="row">
+    <div class="brand-lockup">
+      <div class="logo s60 refined">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <div class="brand-divider"></div>
+      <div class="brand-text">
+        <span class="brand-name">知道</span>
+        <span class="brand-tagline">AI 家庭健康助手</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="brand-lockup" style="background:#1A1816; padding: 20px 32px; border-radius: 6px;">
+      <div class="logo s60 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <div class="brand-divider" style="background:#4A4238;"></div>
+      <div class="brand-text">
+        <span class="brand-name" style="background: linear-gradient(135deg, #F0B060, #D89030); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">知道</span>
+        <span class="brand-tagline" style="color:#8A7860;">AI 家庭健康助手</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ========== 尺寸梯度 ========== -->
+<div class="section">
+  <h1>尺寸梯度</h1>
+
+  <div class="row" style="align-items: flex-end;">
+    <div class="card bg-obsidian" style="padding: 24px 28px;">
+      <div class="logo s200 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">200px</span>
+    </div>
+    <div class="card bg-obsidian" style="padding: 20px 24px;">
+      <div class="logo s160 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">160px</span>
+    </div>
+    <div class="card bg-obsidian" style="padding: 16px 20px;">
+      <div class="logo s120 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">120px</span>
+    </div>
+    <div class="card bg-obsidian" style="padding: 14px 16px;">
+      <div class="logo s80 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">80px</span>
+    </div>
+    <div class="card bg-obsidian" style="padding: 12px 14px;">
+      <div class="logo s60 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">60px</span>
+    </div>
+    <div class="card bg-obsidian" style="padding: 10px 12px;">
+      <div class="logo s40 premium">
+        <div class="cell tl small">之</div>
+        <div class="cell tr big">知</div>
+        <div class="cell bl big">道</div>
+        <div class="cell br small">识</div>
+      </div>
+      <span class="label">40px</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ========== 应用场景预览 ========== -->
+<div class="section">
+  <h1>应用场景</h1>
+
+  <div class="context-row">
+    <!-- APP 启动页 -->
+    <div class="context-card">
+      <div class="context-preview bg-dark-card">
+        <div class="logo s80 premium">
+          <div class="cell tl small">之</div>
+          <div class="cell tr big">知</div>
+          <div class="cell bl big">道</div>
+          <div class="cell br small">识</div>
+        </div>
+      </div>
+      <span class="context-label">APP 启动页</span>
+    </div>
+
+    <!-- 名片 -->
+    <div class="context-card">
+      <div class="context-preview" style="background: #FEFCF8; border: 1px solid #E8E0D0;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="logo s40 refined">
+            <div class="cell tl small">之</div>
+            <div class="cell tr big">知</div>
+            <div class="cell bl big">道</div>
+            <div class="cell br small">识</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <span style="font-size:14px; font-weight:600; color:#2A2420; font-family:'Noto Serif SC',serif;">知道</span>
+            <span style="font-size:9px; color:#A89878; letter-spacing:0.06em; font-family:system-ui;">AI 家庭健康助手</span>
+          </div>
+        </div>
+      </div>
+      <span class="context-label">名片</span>
+    </div>
+
+    <!-- 网页头部 -->
+    <div class="context-card">
+      <div class="context-preview bg-app-bar" style="flex-direction:column; gap:0; padding:0; overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; width:100%;">
+          <div class="logo s40 refined">
+            <div class="cell tl small">之</div>
+            <div class="cell tr big">知</div>
+            <div class="cell bl big">道</div>
+            <div class="cell br small">识</div>
+          </div>
+          <span style="font-size:13px; font-weight:600; color:#2A2420; font-family:'Noto Serif SC',serif; letter-spacing:0.04em;">知道</span>
+          <div style="flex:1;"></div>
+          <span style="font-size:11px; color:#A89878; font-family:system-ui;">首页</span>
+          <span style="font-size:11px; color:#A89878; font-family:system-ui;">功能</span>
+          <span style="font-size:11px; color:#A89878; font-family:system-ui;">关于</span>
+        </div>
+        <div style="flex:1; background:linear-gradient(180deg,#F8F4EC,#F0EAE0); width:100%;"></div>
+      </div>
+      <span class="context-label">网页导航栏</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
